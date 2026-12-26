@@ -18,13 +18,6 @@ header a { color:#fff; text-decoration:none; }
 .dm { background:#fff; border-radius:8px; padding:12px; }
 .dm a { display:block; padding:8px 0; color:var(--chu); text-decoration:none; border-bottom:1px solid #eee; }
 
-.slider { overflow:hidden; border-radius:8px; }
-.chay { display:flex; width:300%; height:100%; animation:chuyen 12s infinite; }
-.slide { width:33.333%; display:flex; justify-content:space-between; align-items:center; padding:24px; color:#fff; background:linear-gradient(120deg,#7a0a1d,#e4472f); }
-.slide:nth-child(2) { background:linear-gradient(120deg,#0b3d91,#1597a5); }
-.slide:nth-child(3) { background:linear-gradient(120deg,#14532d,#2f9e44); }
-.slide span { font-size:6rem; }
-@keyframes chuyen { 0%,28% { transform:translateX(0); } 33%,61% { transform:translateX(-33.333%); } 66%,94% { transform:translateX(-66.666%); } }
 
 .tieude { border-bottom:3px solid var(--chinh); padding-bottom:6px; }
 .ds { display:grid; gap:12px; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); }
@@ -38,34 +31,59 @@ del { color:#999; font-size:.85rem; }
 .nut { display:inline-block; background:var(--chinh); color:#fff; padding:8px 14px; border-radius:6px; text-decoration:none; }
 .vang { background:var(--vang); color:var(--chu); }
 
+.banner { border-radius:8px; background:linear-gradient(120deg,#14532d,#2f9e44); color:#fff; padding:28px; display:flex; flex-direction:column; justify-content:center; gap:20px; }
+.banner h2 { margin:0; font-size:clamp(1.5rem,3.2vw,2.2rem); line-height:1.2; }
+.banner p { margin:8px 0 14px; opacity:.92; }
+.loai { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+.loai a { background:#ffffff22; border:1px solid #ffffff44; border-radius:8px; padding:12px 6px; text-align:center; color:#fff; text-decoration:none; font-weight:600; }
+.loai a:hover { background:#ffffff38; }
+.loai a:focus-visible, .banner .nut:focus-visible { outline:3px solid #fff; outline-offset:2px; }
+.loai span { display:block; font-size:2.2rem; line-height:1.3; }
+
+.logo { font-size:28px; line-height:1; letter-spacing:-.01em; color:var(--chinh); text-decoration:none; font-weight:800; white-space:nowrap; }
+.logo span { font-weight:400; }
+header a.logo { color:var(--chinh); }
+.lh { display:flex; gap:16px; }
+.lh a.ic { display:flex; flex-direction:column; align-items:center; gap:3px; color:var(--chu); text-decoration:none; font-size:12px; font-weight:600; line-height:1.2; }
+.lh a.ic svg { display:block; transition:transform .18s ease; }
+.lh a.ic:hover svg, .lh a.ic:focus-visible svg { transform:scale(1.18); }
+.lh a.ic:focus-visible { outline:3px solid var(--chinh); outline-offset:3px; border-radius:6px; }
+
 /* Màn hình điện thoại */
 @media (max-width:700px) {
   .tren { grid-template-columns:minmax(0,1fr); }
   .dm a { display:inline-block; margin-right:12px; border:0; }
   .dm b { display:block; }
-  .slide span { font-size:3rem; }
+  .loai { grid-template-columns:repeat(2,1fr); }
+  .lh { width:100%; justify-content:space-between; gap:6px; }
 }
-.lh .goi { background:#fff; color:#14532d; font-weight:700; }
-.lh .zalo { background:#0068ff; color:#fff; font-weight:700; }
 header { background:#fff; border-bottom:3px solid #14532d; }
 header input { border:1px solid #14532d !important; }
-.lh .goi { background:#14532d; color:#fff; }
-.lh { display:inline-flex; gap:10px; }
-.lh .nut { display:inline-flex; align-items:center; gap:8px; padding:11px 20px; border-radius:30px; font-size:1.05rem; box-shadow:0 3px 8px #0003; }
-.lh .goi { background:#e8590c; color:#fff; }
-.lh .zalo { background:#0068ff; color:#fff; }
+@media (prefers-reduced-motion:reduce) { .lh a.ic svg { transition:none; } }
 </style>
 </head>
 <body>
 <header><div class="khung dau">
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 44" width="170" height="44" role="img" aria-label="WIN Shop"><text x="0" y="33" font-family="'Times New Roman',Times,serif" font-size="34" font-weight="bold" fill="#14532d">WIN Shop</text></svg>
+  <a class="logo" href="./" aria-label="WIN Shop">WIN <span>Shop</span></a>
   <input id="tim" type="search" placeholder="Tìm máy bạn cần..." aria-label="Tìm máy">
-  <span class="lh"><a class="nut goi" href="tel:0909233201"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.2 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1v3.5c0 .6-.4 1-1 1C10.9 21.100 2.900 13.100 2.900 3.700c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.600.6 3.800.1.4 0 .8-.2 1.100z"/></svg> Gọi ngay</a> <a class="nut zalo" href="https://zalo.me/0909233201"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.700 2 11.200c0 2.500 1.400 4.700 3.600 6.200L4.500 21.500l4.600-2.300c.9.200 1.900.3 2.900.3 5.500 0 10-3.700 10-8.300S17.500 3 12 3z"/></svg> Zalo</a></span>
+  <nav class="lh" aria-label="Liên hệ"><a class="ic" href="tel:0909233201" aria-label="Gọi ngay"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#16a34a"/><g transform="translate(8 8)" fill="#fff"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.2 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1v3.5c0 .6-.4 1-1 1C10.9 21.1 2.9 13.1 2.9 3.7c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.2 1.1z"/></g></svg>Gọi ngay</a><a class="ic" href="https://zalo.me/0909233201" target="_blank" rel="noopener" aria-label="Zalo"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#0068ff"/><text x="20" y="25" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="13" fill="#fff">Zalo</text></svg>Zalo</a><a class="ic" href="https://m.me/TEN_TRANG_FACEBOOK" target="_blank" rel="noopener" aria-label="Messenger"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><defs><linearGradient id="gm" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0a7cff"/><stop offset="1" stop-color="#00c6ff"/></linearGradient></defs><circle cx="20" cy="20" r="20" fill="url(#gm)"/><g transform="translate(8 8)"><path fill="#fff" d="M12 2.5C6.7 2.5 2.5 6.5 2.5 11.5c0 2.7 1.2 5.1 3.2 6.7V22l3.3-1.8c.9.2 1.9.4 3 .4 5.3 0 9.5-4 9.5-9s-4.2-9.1-9.5-9.1z"/><path fill="#0a7cff" d="M6.4 14l3.5-3.7 2.7 2.4 3.9-2.7-3.6 3.8-2.7-2.4z"/></g></svg>Messenger</a><a class="ic" href="LINK_LIVE_CHAT" target="_blank" rel="noopener" aria-label="Live chat"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#14532d"/><g transform="translate(8 8)"><path fill="#fff" d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><g fill="#14532d"><circle cx="8" cy="10" r="1.4"/><circle cx="12" cy="10" r="1.4"/><circle cx="16" cy="10" r="1.4"/></g></g></svg>Live chat</a><a class="ic" href="#lienhe" aria-label="Địa chỉ"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#d93025"/><g transform="translate(8 8)"><path fill="#fff" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7z"/><circle cx="12" cy="9" r="2.6" fill="#d93025"/></g></svg>Địa chỉ</a></nav>
 </div></header>
 
 <div class="khung tren">
   <nav class="dm"><b>Danh mục</b><a href="#sp">💻 Laptop</a><a href="#sp">🖥️ Máy bàn</a><a href="#sp">📺 Màn hình</a><a href="#sp">💾 Linh kiện</a><a href="#sp">⌨️ Phụ kiện</a></nav>
-  <div class="slider"><div class="chay"><div class="slide"><div><h2>Dọn kho cuối năm</h2><p>Laptop cũ từ 4.500.000đ</p><a class="nut vang" href="#sp">Xem ngay</a></div><span>💻</span></div><div class="slide"><div><h2>Máy bàn cho văn phòng</h2><p>Cấu hình rõ ràng, thử máy tại chỗ</p><a class="nut vang" href="#sp">Xem ngay</a></div><span>🖥️</span></div><div class="slide"><div><h2>Nâng cấp máy cũ</h2><p>SSD, RAM giúp máy chạy nhanh hơn</p><a class="nut vang" href="#sp">Xem ngay</a></div><span>💾</span></div></div></div>
+  <section class="banner" aria-label="Sản phẩm của WIN Shop">
+    <div>
+      <h2>PC, Laptop, linh phụ kiện máy tính</h2>
+      <p>Máy cũ cấu hình rõ ràng, thử máy tại chỗ.</p>
+      <a class="nut vang" href="#sp">Xem máy đang bán</a>
+    </div>
+    <div class="loai">
+      <a href="#sp"><span>💻</span>Laptop</a>
+      <a href="#sp"><span>🖥️</span>PC / Máy bàn</a>
+      <a href="#sp"><span>💾</span>Linh kiện</a>
+      <a href="#sp"><span>⌨️</span>Phụ kiện</a>
+    </div>
+  </section>
 </div>
 
 <main class="khung" id="sp">
@@ -106,7 +124,7 @@ header input { border:1px solid #14532d !important; }
   </div>
 </main>
 
-<footer><div class="khung">
+<footer id="lienhe"><div class="khung">
   <p><b>WIN Shop</b><br>Điện thoại / Zalo: 0909 233 201<br>Địa chỉ: (điền địa chỉ của bạn)</p>
 </div></footer>
 
