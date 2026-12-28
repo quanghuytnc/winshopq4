@@ -136,12 +136,11 @@ var DS_SP = {};
 function chiTiet() {
   var sp = DS_SP[location.hash], ct = document.getElementById("ct");
   ct.hidden = !sp;
-  document.querySelector(".tren").hidden = !!sp;
+  document.querySelector(".banner").hidden = !!sp;
   document.getElementById("sp").hidden = !!sp;
   ct.textContent = "";
   if (!sp) return;
-  them(ct, "a", "xemct", "← Quay lại danh sách").href = "#sp";
-  them(ct, "h1", "", sp["Tên"]);
+    them(ct, "h1", "", sp["Tên"]);
   sp["Ảnh"].split(";").map(function (t) { return t.trim(); }).filter(Boolean).forEach(function (t) {
     var img = them(them(ct, "div", "anh"), "img"); img.src = "img/" + t; img.alt = sp["Tên"];
   });
@@ -199,7 +198,7 @@ oTim.oninput = function () { if (DS_SP[location.hash]) location.hash = "#sp"; lo
 document.querySelectorAll(".dm a").forEach(function (a) {
   a.addEventListener("click", function () {
     var ten = a.lastChild.textContent.trim();
-    loaiChon = loaiChon === ten ? "" : ten;
+    loaiChon = loaiChon === ten && !DS_SP[location.hash] ? "" : ten;
     document.querySelectorAll(".dm a").forEach(function (b) { b.classList.toggle("chon", b === a && loaiChon !== ""); });
     loc();
   });
