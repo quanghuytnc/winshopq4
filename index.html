@@ -133,7 +133,7 @@ function ve(rows) {
     if (sp["Ảnh"]) {
       var img = them(anh, "img"); img.alt = sp["Tên"]; img.loading = "lazy";
       img.onerror = function () { anh.textContent = "🖥️"; };
-      img.src = "anh/" + sp["Ảnh"];
+      img.src = "img/" + sp["Ảnh"];
     }
     them(m, "h3", "", sp["Tên"]);
     them(m, "p", "ch", sp["Cấu hình"]);
