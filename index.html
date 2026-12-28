@@ -60,26 +60,27 @@ header a.logo { color:var(--chinh); }
 header { background:#fff; border-bottom:3px solid #14532d; }
 header input { border:1px solid #14532d !important; }
 @media (prefers-reduced-motion:reduce) { .lh a.ic svg { transition:none; } }
-
-/* Thanh danh mục nằm ngang */
 .tren { grid-template-columns:minmax(0,1fr); }
-.dm { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; padding:10px; border-radius:12px; box-shadow:0 2px 10px #0001; }
-.dm a, .dm a:last-child { display:flex; flex-direction:column; align-items:center; gap:4px; margin:0; padding:10px 2px; text-align:center; font-size:.85rem; font-weight:600; color:#14532d; background:#f3f8f5; border:1px solid #cfe0d5; border-radius:10px; transition:transform .2s, box-shadow .2s; }
+.dm { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; padding:10px; box-shadow:0 2px 10px #0001; }
+.dm a, .dm a:last-child { display:flex; flex-direction:column; align-items:center; gap:4px; margin:0; padding:10px 2px; text-align:center; font-size:.85rem; font-weight:600; color:#14532d; background:#f3f8f5; border:1px solid #cfe0d5; border-radius:10px; transition:transform .2s; }
 .dm span { font-size:1.8rem; line-height:1.2; }
-.dm a:hover, .dm a:active, .dm a:focus-visible { transform:scale(1.07); border-color:#14532d; box-shadow:0 4px 12px #14532d33; }
+.dm a:hover, .dm a:active { transform:scale(1.07); border-color:#14532d; }
+.dm a.chon { background:#14532d; color:#fff; }
+.lh { justify-content:flex-start; }
+.anh img { width:100%; aspect-ratio:1; object-fit:contain; display:block; }
 @media (max-width:420px) { .dm { gap:5px; padding:6px; } .dm a { font-size:.72rem; } }
-@media (prefers-reduced-motion:reduce) { .dm a { transition:none; } }
+@media (max-width:700px) { .lh { justify-content:space-around; } }
 </style>
 </head>
 <body>
 <header><div class="khung dau">
   <a class="logo" href="./" aria-label="WIN Shop">WIN <span>Shop</span></a>
   <input id="tim" type="search" placeholder="Tìm máy bạn cần..." aria-label="Tìm máy">
-  <nav class="lh" aria-label="Liên hệ"><a class="ic" href="tel:0909233201" aria-label="Gọi ngay"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#16a34a"/><g transform="translate(8 8)" fill="#fff"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.2 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1v3.5c0 .6-.4 1-1 1C10.9 21.1 2.9 13.1 2.9 3.7c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.2 1.1z"/></g></svg>Gọi ngay</a><a class="ic" href="https://zalo.me/0909233201" target="_blank" rel="noopener" aria-label="Zalo"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#0068ff"/><text x="20" y="25" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="13" fill="#fff">Zalo</text></svg>Zalo</a><a class="ic" href="https://m.me/TEN_TRANG_FACEBOOK" target="_blank" rel="noopener" aria-label="Messenger"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><defs><linearGradient id="gm" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0a7cff"/><stop offset="1" stop-color="#00c6ff"/></linearGradient></defs><circle cx="20" cy="20" r="20" fill="url(#gm)"/><g transform="translate(8 8)"><path fill="#fff" d="M12 2.5C6.7 2.5 2.5 6.5 2.5 11.5c0 2.7 1.2 5.1 3.2 6.7V22l3.3-1.8c.9.2 1.9.4 3 .4 5.3 0 9.5-4 9.5-9s-4.2-9.1-9.5-9.1z"/><path fill="#0a7cff" d="M6.4 14l3.5-3.7 2.7 2.4 3.9-2.7-3.6 3.8-2.7-2.4z"/></g></svg>Messenger</a><a class="ic" href="LINK_LIVE_CHAT" target="_blank" rel="noopener" aria-label="Live chat"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#14532d"/><g transform="translate(8 8)"><path fill="#fff" d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><g fill="#14532d"><circle cx="8" cy="10" r="1.4"/><circle cx="12" cy="10" r="1.4"/><circle cx="16" cy="10" r="1.4"/></g></g></svg>Live chat</a><a class="ic" href="#lienhe" aria-label="Địa chỉ"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#d93025"/><g transform="translate(8 8)"><path fill="#fff" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7z"/><circle cx="12" cy="9" r="2.6" fill="#d93025"/></g></svg>Địa chỉ</a></nav>
+  <nav class="lh" aria-label="Liên hệ"><a class="ic" href="tel:0909233201" aria-label="Gọi ngay"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#16a34a"/><g transform="translate(8 8)" fill="#fff"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.2 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1v3.5c0 .6-.4 1-1 1C10.9 21.1 2.9 13.1 2.9 3.7c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.2 1.1z"/></g></svg>Gọi ngay</a><a class="ic" href="https://zalo.me/0909233201" target="_blank" rel="noopener" aria-label="Zalo"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#0068ff"/><text x="20" y="25" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="13" fill="#fff">Zalo</text></svg>Zalo</a></nav>
 </div></header>
 
 <div class="khung tren">
-  <nav class="dm" aria-label="Danh mục"><a href="#sp"><span aria-hidden="true">💻</span>Laptop</a><a href="#sp"><span aria-hidden="true">🖥️</span>Máy bàn</a><a href="#sp"><span aria-hidden="true">📺</span>Màn hình</a><a href="#sp"><span aria-hidden="true">💾</span>Linh kiện</a><a href="#sp"><span aria-hidden="true">⌨️</span>Phụ kiện</a></nav>
+  <nav class="dm" aria-label="Danh mục"><a href="#sp"><span aria-hidden="true">💻</span>Laptop</a><a href="#sp"><span aria-hidden="true">🖥️</span>PC - Mini PC</a><a href="#sp"><span aria-hidden="true">📺</span>Màn hình</a><a href="#sp"><span aria-hidden="true">💾</span>Linh kiện</a><a href="#sp"><span aria-hidden="true">⌨️</span>Phụ kiện</a></nav>
   <section class="banner" aria-label="Sản phẩm của WIN Shop">
     <div>
       <h2>PC, Laptop, linh phụ kiện máy tính</h2>
@@ -90,55 +91,81 @@ header input { border:1px solid #14532d !important; }
 </div>
 
 <main class="khung" id="sp">
-  <h2 class="tieude">Máy đang bán (giá ví dụ)</h2>
-  <div class="ds">
-      <article class="may"><div class="anh">💻</div>
-        <h3>Laptop Dell cũ</h3><p class="ch">i5, RAM 8GB, SSD 256GB</p>
-        <p><span class="gia">4.500.000đ</span> <del>5.200.000đ</del></p>
-        <a class="nut" href="tel:0909233201">Gọi mua</a></article>
-      <article class="may"><div class="anh">💻</div>
-        <h3>Laptop ThinkPad cũ</h3><p class="ch">i5, RAM 16GB, SSD 256GB</p>
-        <p><span class="gia">5.900.000đ</span> <del>6.800.000đ</del></p>
-        <a class="nut" href="tel:0909233201">Gọi mua</a></article>
-      <article class="may"><div class="anh">💻</div>
-        <h3>Laptop HP cũ</h3><p class="ch">i7, RAM 16GB, SSD 512GB</p>
-        <p><span class="gia">8.900.000đ</span> <del>9.900.000đ</del></p>
-        <a class="nut" href="tel:0909233201">Gọi mua</a></article>
-      <article class="may"><div class="anh">🖥️</div>
-        <h3>Máy bàn văn phòng</h3><p class="ch">i3, RAM 8GB, SSD 240GB</p>
-        <p><span class="gia">2.800.000đ</span> <del>3.300.000đ</del></p>
-        <a class="nut" href="tel:0909233201">Gọi mua</a></article>
-      <article class="may"><div class="anh">🖥️</div>
-        <h3>Máy bàn đồ họa</h3><p class="ch">i7, RAM 16GB, SSD 512GB</p>
-        <p><span class="gia">7.500.000đ</span> <del>8.500.000đ</del></p>
-        <a class="nut" href="tel:0909233201">Gọi mua</a></article>
-      <article class="may"><div class="anh">📺</div>
-        <h3>Màn hình 24 inch cũ</h3><p class="ch">Full HD, IPS</p>
-        <p><span class="gia">1.600.000đ</span> <del>1.900.000đ</del></p>
-        <a class="nut" href="tel:0909233201">Gọi mua</a></article>
-      <article class="may"><div class="anh">⌨️</div>
-        <h3>Bộ phím chuột</h3><p class="ch">Có dây, đã thử</p>
-        <p><span class="gia">150.000đ</span> <del>200.000đ</del></p>
-        <a class="nut" href="tel:0909233201">Gọi mua</a></article>
-      <article class="may"><div class="anh">💾</div>
-        <h3>SSD 256GB cũ</h3><p class="ch">Chuẩn SATA</p>
-        <p><span class="gia">350.000đ</span> <del>450.000đ</del></p>
-        <a class="nut" href="tel:0909233201">Gọi mua</a></article>
-  </div>
+  <h2 class="tieude">Sản phẩm đang bán</h2>
+  <div class="ds"></div>
+  <p id="trong" hidden></p>
 </main>
 
 <footer id="lienhe"><div class="khung">
-  <p><b>WIN Shop</b><br>Điện thoại / Zalo: 0909 233 201<br>Địa chỉ: (điền địa chỉ của bạn)</p>
+  <p><b>WIN Shop</b><br>Điện thoại / Zalo: 0909 233 201</p>
 </div></footer>
 
 <script>
-// Tìm máy theo tên hoặc cấu hình
-document.getElementById("tim").oninput = function () {
-  var tu = this.value.toLowerCase();
-  document.querySelectorAll(".may").forEach(function (m) {
-    m.hidden = !m.textContent.toLowerCase().includes(tu);
+// Muốn dùng Google Sheet: dán link CSV vào giữa 2 dấu nháy
+var LINK_SHEET = "";
+var ds = document.querySelector(".ds"), oTim = document.getElementById("tim"), trong = document.getElementById("trong"), loaiChon = "";
+function docCSV(t) {
+  var rows = [], row = [], o = "", q = false;
+  t = t.replace(/^\uFEFF/, "") + "\n";
+  for (var i = 0; i < t.length; i++) {
+    var c = t[i];
+    if (q) { if (c === '"') { if (t[i+1] === '"') { o += '"'; i++; } else q = false; } else o += c; }
+    else if (c === '"') q = true;
+    else if (c === ",") { row.push(o.trim()); o = ""; }
+    else if (c === "\n") { row.push(o.trim()); o = ""; if (row.join("")) rows.push(row); row = []; }
+    else if (c !== "\r") o += c;
+  }
+  return rows;
+}
+function them(cha, the, lop, chu) {
+  var e = document.createElement(the);
+  if (lop) e.className = lop;
+  if (chu) e.textContent = chu;
+  cha.appendChild(e); return e;
+}
+function ve(rows) {
+  var cot = rows.shift() || [];
+  rows.forEach(function (r) {
+    var sp = {}; cot.forEach(function (c, i) { sp[c] = r[i] || ""; });
+    if (!sp["Tên"]) return;
+    var m = them(ds, "article", "may"), anh = them(m, "div", "anh", sp["Ảnh"] ? "" : "🖥️");
+    m.dataset.loai = sp["Loại"];
+    if (sp["Ảnh"]) {
+      var img = them(anh, "img"); img.alt = sp["Tên"]; img.loading = "lazy";
+      img.onerror = function () { anh.textContent = "🖥️"; };
+      img.src = "anh/" + sp["Ảnh"];
+    }
+    them(m, "h3", "", sp["Tên"]);
+    them(m, "p", "ch", sp["Cấu hình"]);
+    them(m, "p", "ch", [sp["Tình trạng"], sp["Bảo hành"] && "Bảo hành: " + sp["Bảo hành"]].filter(Boolean).join(" · "));
+    them(them(m, "p"), "span", "gia", sp["Giá"] || "Giá: Liên hệ");
+    them(m, "a", "nut", "Gọi mua").href = "tel:0909233201";
   });
-};
+  loc();
+}
+function loc() {
+  var tu = oTim.value.toLowerCase(), so = 0;
+  document.querySelectorAll(".may").forEach(function (m) {
+    m.hidden = !(m.textContent.toLowerCase().includes(tu) && (!loaiChon || m.dataset.loai === loaiChon));
+    if (!m.hidden) so++;
+  });
+  trong.textContent = "Sản phẩm đang được cập nhật. Gọi hoặc Zalo 0909 233 201 để hỏi hàng.";
+  trong.hidden = so > 0;
+}
+oTim.oninput = loc;
+// Bấm danh mục để lọc, bấm lại để xem tất cả
+document.querySelectorAll(".dm a").forEach(function (a) {
+  a.addEventListener("click", function () {
+    var ten = a.lastChild.textContent.trim();
+    loaiChon = loaiChon === ten ? "" : ten;
+    document.querySelectorAll(".dm a").forEach(function (b) { b.classList.toggle("chon", b === a && loaiChon !== ""); });
+    loc();
+  });
+});
+fetch(LINK_SHEET || "sanpham.csv", { cache: "no-store" })
+  .then(function (r) { if (!r.ok) throw 0; return r.text(); })
+  .then(function (t) { ve(docCSV(t)); })
+  .catch(function () { loc(); });
 </script>
 </body>
 </html>
