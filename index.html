@@ -117,8 +117,82 @@ body { font-size:15px; line-height:1.5; }
 #ct th { width:32%; background:#f5f7f8; font-weight:600; }
 @media (max-width:700px) { .ct-tren { grid-template-columns:minmax(0,1fr); } }
 </style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 <body>
+<!-- HIỆU ỨNG NĂM MỚI: bắt đầu (xóa đến "kết thúc" để tắt) -->
+<style>
+.tet { background:#b91c1c; color:#ffd23f; text-align:center; font-weight:700; padding:8px 12px; }
+#phaohoa { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:1001; }
+</style>
+<style>
+#popupTet { position:fixed; inset:0; z-index:1000; background:rgba(0,0,0,.65); display:flex; align-items:center; justify-content:center; padding:20px; overflow:hidden; }
+#popupTet[hidden] { display:none; }
+#popupTet > i { position:absolute; top:-30px; font-style:normal; font-size:22px; animation:roi linear infinite; pointer-events:none; }
+@keyframes roi { to { transform:translate(40px,110vh) rotate(360deg); } }
+.hop { position:relative; max-width:360px; width:100%; max-height:100%; overflow:auto; text-align:center; color:#ffe08a; padding:26px 20px; border:4px double #ffd23f; border-radius:18px; background:radial-gradient(circle at top,#e11d1d,#8f0f0f); box-shadow:0 10px 40px rgba(0,0,0,.5); }
+.hop .den { font-size:34px; display:flex; justify-content:space-between; }
+.hop h2 { margin:6px 0; font:700 28px Georgia,serif; color:#ffd23f; }
+.hop p { margin:8px 0; line-height:1.6; }
+.hop button { margin-top:10px; border:0; border-radius:999px; padding:11px 26px; font-weight:700; background:#ffd23f; color:#8f0f0f; cursor:pointer; }
+.hop .dong { position:absolute; top:6px; right:8px; margin:0; padding:4px 10px; background:transparent; color:#ffe08a; font-size:22px; }
+@media (prefers-reduced-motion:reduce) { #popupTet > i { display:none; } }
+</style>
+<div id="popupTet" role="dialog" aria-modal="true" aria-labelledby="tieuDeTet">
+<i style="left:0%;animation-delay:-0.0s;animation-duration:5s">🌼</i><i style="left:37%;animation-delay:-0.7s;animation-duration:6s">🌸</i><i style="left:74%;animation-delay:-1.4s;animation-duration:7s">🌼</i><i style="left:14%;animation-delay:-2.1s;animation-duration:8s">🌸</i><i style="left:51%;animation-delay:-2.8s;animation-duration:5s">🌼</i><i style="left:88%;animation-delay:-3.5s;animation-duration:6s">🌸</i><i style="left:28%;animation-delay:-4.2s;animation-duration:7s">🌼</i><i style="left:65%;animation-delay:-4.9s;animation-duration:8s">🌸</i><i style="left:5%;animation-delay:-5.6s;animation-duration:5s">🌼</i><i style="left:42%;animation-delay:-6.3s;animation-duration:6s">🌸</i><i style="left:79%;animation-delay:-7.0s;animation-duration:7s">🌼</i><i style="left:19%;animation-delay:-7.7s;animation-duration:8s">🌸</i><i style="left:56%;animation-delay:-8.4s;animation-duration:5s">🌼</i><i style="left:93%;animation-delay:-9.1s;animation-duration:6s">🌸</i>
+  <div class="hop">
+    <button class="dong" aria-label="Đóng">×</button>
+    <div class="den"><span>🏮</span><span>🏮</span></div>
+    <h2 id="tieuDeTet">Chúc Mừng Năm Mới</h2>
+    <p><b>Xuân Đinh Mùi 2027</b></p>
+    <p style="font-size:40px">🧧🐐🧧</p>
+    <p>WIN Shop kính chúc quý khách<br>An Khang Thịnh Vượng<br>Vạn Sự Như Ý</p>
+    <button class="vao">Vào xem sản phẩm</button>
+  </div>
+</div>
+<script>
+(function () {
+  var p = document.getElementById("popupTet");
+  function dong() { p.hidden = true; }
+  p.addEventListener("click", function (e) { if (e.target === p || e.target.closest("button")) dong(); });
+  addEventListener("keydown", function (e) { if (e.key === "Escape") dong(); });
+  p.querySelector(".vao").focus();
+})();
+</script>
+<canvas id="phaohoa" aria-hidden="true"></canvas>
+<script>
+(function () {
+  var c = document.getElementById("phaohoa");
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { c.remove(); return; }
+  var x = c.getContext("2d"), hat = [], W, H, truoc = 0, cho = 0, chay = 0;
+  var mau = ["#e11d48", "#f59e0b", "#16a34a", "#2563eb", "#9333ea", "#ffd23f"];
+  function co() { W = c.width = innerWidth; H = c.height = innerHeight; }
+  co(); addEventListener("resize", co);
+  function no() {
+    var px = W * (0.1 + Math.random() * 0.8), py = H * (0.1 + Math.random() * 0.4);
+    var m = mau[Math.floor(Math.random() * mau.length)];
+    for (var i = 0; i < 46; i++) {
+      var a = i / 46 * Math.PI * 2, v = 60 + Math.random() * 110;
+      hat.push({ x: px, y: py, vx: Math.cos(a) * v, vy: Math.sin(a) * v, t: 1.4, m: m });
+    }
+  }
+  function ve(now) {
+    var d = Math.min((now - truoc) / 1000 || 0, 0.05);
+    truoc = now; chay += d; cho -= d;
+    if (cho <= 0 && chay < 12) { no(); cho = 0.7; }
+    x.clearRect(0, 0, W, H);
+    hat = hat.filter(function (h) { return (h.t -= d) > 0; });
+    hat.forEach(function (h) {
+      h.vy += 70 * d; h.x += h.vx * d; h.y += h.vy * d;
+      x.globalAlpha = Math.min(h.t, 1); x.fillStyle = h.m;
+      x.beginPath(); x.arc(h.x, h.y, 2.5, 0, Math.PI * 2); x.fill();
+    });
+    if (chay < 12 || hat.length) requestAnimationFrame(ve); else c.remove();
+  }
+  requestAnimationFrame(ve);
+})();
+</script>
+<!-- HIỆU ỨNG NĂM MỚI: kết thúc -->
 <header><div class="khung dau">
   <a class="logo" href="./" aria-label="WIN Shop">WIN <span>Shop</span></a>
   <input id="tim" type="search" placeholder="Tìm máy bạn cần..." aria-label="Tìm máy">
@@ -145,7 +219,7 @@ body { font-size:15px; line-height:1.5; }
 </main>
 
 <footer id="lienhe"><div class="khung">
-  <p><b>WIN Shop</b><br>Điện thoại / Zalo: 0909 233 201</p>
+  <p><b>WIN Shop</b><br>Địa chỉ: C132/210 Đoàn Văn Bơ, Phường Khánh Hội, Thành phố Hồ Chí Minh<br>Số liên hệ: <a href="tel:0707266767" style="color:#ffd23f;font-weight:700;text-decoration:none">0707 266 767</a><br>CSKH: <a href="tel:0909233201" style="color:#ffd23f;font-weight:700;text-decoration:none">0909 233 201</a></p>
 </div></footer>
 
 <script>
@@ -220,7 +294,9 @@ function them(cha, the, lop, chu) {
 function ve(rows) {
   var cot = rows.shift() || [];
   rows.forEach(function (r) {
-    var sp = {}; cot.forEach(function (c, i) { sp[c] = r[i] || ""; });
+    var sp = {}; cot.forEach(function (c, i) { var v = r[i] || ""; sp[c.normalize()] = /^\[[^\]]*\]$/.test(v) ? "" : v; });
+    sp["Cấu hình"] = (sp["Cấu hình"] || "").split(/\/|,\s+/).filter(function (d) { return d.indexOf("[..]") < 0; }).join(" / ");
+    sp["Ảnh"] = sp["Ảnh"] || "";
     if (!sp["Tên"]) return;
     var m = them(ds, "article", "may"), anh = them(m, "div", "anh", sp["Ảnh"] ? "" : "🖥️");
     m.dataset.loai = sp["Loại"];
@@ -275,5 +351,14 @@ document.addEventListener("click", function (e) {
   else if (xem.contains(e.target)) xem.hidden = true;
 });
 </script>
+<style>
+.noi { position:fixed; right:14px; bottom:14px; z-index:998; display:flex; flex-direction:column; gap:10px; }
+.noi a { width:52px; height:52px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#fff; font:700 13px Arial,sans-serif; text-decoration:none; box-shadow:0 3px 10px rgba(0,0,0,.3); }
+footer { padding-bottom:140px; }
+</style>
+<div class="noi">
+  <a href="https://zalo.me/0909233201" target="_blank" rel="noopener" style="background:#0068ff">Zalo</a>
+  <a href="https://m.me/HuyTEK75" target="_blank" rel="noopener" aria-label="Messenger" style="background:#0084ff;font-size:28px"><i class="fa-brands fa-facebook-messenger" aria-hidden="true"></i></a>
+</div>
 </body>
 </html>
