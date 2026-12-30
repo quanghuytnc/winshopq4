@@ -184,6 +184,10 @@ body, body *:not(i) { font-family:"Be Vietnam Pro",Arial,sans-serif !important; 
 (function () {
   var p = document.getElementById("popupTet");
   function dong() { p.hidden = true; }
+  var nay = new Date(), ngay = nay.toDateString(), daXem = false;
+  try { daXem = localStorage.getItem("popupTet") === ngay; } catch (e) {}
+  if (daXem || nay >= new Date(2027, 1, 16)) { p.hidden = true; return; }
+  try { localStorage.setItem("popupTet", ngay); } catch (e) {}
   p.addEventListener("click", function (e) { if (e.target === p || e.target.closest("button")) dong(); });
   addEventListener("keydown", function (e) { if (e.key === "Escape") dong(); });
   p.querySelector(".vao").focus();
@@ -224,7 +228,7 @@ body, body *:not(i) { font-family:"Be Vietnam Pro",Arial,sans-serif !important; 
 </script>
 <!-- HIỆU ỨNG NĂM MỚI: kết thúc -->
 <header><div class="khung dau">
-  <a class="logo" href="./" aria-label="WIN Shop">WIN <span>Shop</span></a>
+  <a class="logo" href="./" aria-label="WIN Shop"><img src="data:image/png;base64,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" alt="" width="40" height="40" style="vertical-align:middle;margin-right:8px;border:1px solid #fff6;border-radius:8px"><span>Shop</span></a>
   <input id="tim" type="search" placeholder="Tìm máy bạn cần..." aria-label="Tìm máy">
   <nav class="lh" aria-label="Liên hệ"><a class="ic" href="tel:0909233201" aria-label="Gọi ngay"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#e8894a"/><g transform="translate(8 8)" fill="#fff"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.2 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1v3.5c0 .6-.4 1-1 1C10.9 21.1 2.9 13.1 2.9 3.7c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.2 1.1z"/></g></svg>Gọi ngay</a><a class="ic" href="https://zalo.me/0909233201" target="_blank" rel="noopener" aria-label="Zalo"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#0068ff"/><text x="20" y="25" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="13" fill="#fff">Zalo</text></svg>Zalo</a><a class="ic" href="https://m.me/HuyTEK75" aria-label="Messenger" rel="noopener"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#0a7cff"/><g transform="translate(8 8)"><path fill="#fff" d="M12 2.500C6.700 2.500 2.500 6.500 2.500 11.500c0 2.700 1.200 5.100 3.200 6.700V22l3.300-1.800c.900.200 1.900.400 3 .400 5.300 0 9.500-4 9.500-9s-4.200-9.100-9.500-9.100z"/><path fill="#0a7cff" d="M6.400 14l3.500-3.700 2.700 2.400 3.900-2.700-3.600 3.800-2.700-2.400z"/></g></svg>Messenger</a><a class="ic" href="#lienhe" aria-label="Liên hệ"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#d93025"/><g transform="translate(8 8)" fill="#fff"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7z"/></g></svg>Liên hệ</a></nav>
 </div></header>
@@ -384,12 +388,21 @@ footer .khung { padding-right:76px; }
 footer p { margin:4px 0; }
 </style>
 <div class="noi">
+  <a id="nutChat" href="https://tawk.to/chat/6b347c40d299f84443be09c4/1kb2gans8" target="_blank" rel="noopener" aria-label="Chat với shop" style="background:#14532d;border:2px solid #fff">Chat</a>
   <a href="https://zalo.me/0909233201" target="_blank" rel="noopener" style="background:#0068ff">Zalo</a>
   <a href="https://m.me/HuyTEK75" rel="noopener" aria-label="Messenger" style="background:#0084ff;font-size:28px"><i class="fa-brands fa-facebook-messenger" aria-hidden="true"></i></a>
 </div>
 <!--Start of Tawk.to Script-->
 <script type="text/javascript">
 var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+var tawkSanSang=false;
+Tawk_API.onLoad=function(){ tawkSanSang=true; Tawk_API.hideWidget(); };
+Tawk_API.onChatMinimized=function(){ Tawk_API.hideWidget(); };
+Tawk_API.onChatMessageAgent=function(){ Tawk_API.showWidget(); };
+document.getElementById("nutChat").addEventListener("click",function(e){
+  if(!tawkSanSang) return;
+  e.preventDefault(); Tawk_API.showWidget(); Tawk_API.maximize();
+});
 (function(){
 var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
 s1.async=true;
@@ -400,6 +413,5 @@ s0.parentNode.insertBefore(s1,s0);
 })();
 </script>
 <!--End of Tawk.to Script-->
-<style>.noi { bottom:96px; right:18px; }</style>
 </body>
 </html>
