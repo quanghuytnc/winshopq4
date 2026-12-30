@@ -142,6 +142,12 @@ body, body *:not(i) { font-family:"Be Vietnam Pro",Arial,sans-serif !important; 
 .ct-hop { min-width:0; }
 .ct-hop > p:first-child { margin-top:0; }
 </style>
+<style>
+.nho { margin-top:8px; }
+.nho button { flex:1; min-width:0; aspect-ratio:1; font-size:1.6rem; color:#999; }
+.nho button:disabled { cursor:default; border-style:dashed; }
+.nho img { width:100%; height:100%; }
+</style>
 </head>
 <body>
 <!-- HIỆU ỨNG NĂM MỚI: bắt đầu (xóa đến "kết thúc" để tắt) -->
@@ -287,6 +293,7 @@ function chiTiet() {
       anhs.forEach(function (t) {
         var b = them(nho, "button"), i = them(b, "img"); i.src = "img/" + t; i.alt = "Ảnh " + sp["Tên"];
         b.onclick = function () { lon.src = i.src; };
+        i.onerror = function () { b.textContent = "📷"; b.disabled = true; };
       });
     }
   }
@@ -380,5 +387,19 @@ footer p { margin:4px 0; }
   <a href="https://zalo.me/0909233201" target="_blank" rel="noopener" style="background:#0068ff">Zalo</a>
   <a href="https://m.me/HuyTEK75" rel="noopener" aria-label="Messenger" style="background:#0084ff;font-size:28px"><i class="fa-brands fa-facebook-messenger" aria-hidden="true"></i></a>
 </div>
+<!--Start of Tawk.to Script-->
+<script type="text/javascript">
+var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+(function(){
+var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+s1.async=true;
+s1.src='https://embed.tawk.to/6b347c40d299f84443be09c4/1kb2gans8';
+s1.charset='UTF-8';
+s1.setAttribute('crossorigin','*');
+s0.parentNode.insertBefore(s1,s0);
+})();
+</script>
+<!--End of Tawk.to Script-->
+<style>.noi { bottom:96px; right:18px; }</style>
 </body>
 </html>
