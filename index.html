@@ -256,6 +256,15 @@ body, body *:not(i) { font-family:"Be Vietnam Pro",Arial,sans-serif !important; 
 // Muốn dùng Google Sheet: dán link CSV vào giữa 2 dấu nháy
 var LINK_SHEET = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSTrvUwd-SfpOGkygPNBN1pcWZDypCBNbvFH0SUsIem_AGSAOZ0VsIho9Qxpp0FgsMa7iBbemhSuD5H/pub?gid=1329904516&single=true&output=csv";
 function chuan(t) { return (t || "").normalize().toLowerCase().replace(/\s+/g, ""); }
+// Cột "Số lượng": số > 0 là còn hàng, 0 là hết hàng, để trống thì không hiện
+function themKho(cha, sp) {
+  var v = (sp["Số lượng"] || "").trim();
+  if (!/^\d+$/.test(v)) return;
+  var n = Number(v), p = document.createElement("p");
+  p.textContent = n > 0 ? "Còn hàng" : "Hết hàng";
+  p.style.cssText = "margin:4px 0;font-weight:700;color:" + (n > 0 ? "#15803d" : "#b91c1c");
+  cha.appendChild(p);
+}
 var ds = document.querySelector(".ds"), oTim = document.getElementById("tim"), trong = document.getElementById("trong"), loaiChon = "";
 function docCSV(t) {
   var rows = [], row = [], o = "", q = false;
@@ -303,6 +312,7 @@ function chiTiet() {
     }
   }
   them(them(phai, "p"), "span", "gia lon", sp["Giá"] || "Giá: Liên hệ");
+  themKho(phai, sp);
   them(phai, "a", "nut mua", "Gọi mua ngay").href = "tel:0909233201";
   them(phai, "a", "nut zalo mua", "Tư vấn qua Zalo").href = "https://zalo.me/0909233201";
   them(phai, "h2", "tieude", "Thông số kỹ thuật");
@@ -339,6 +349,7 @@ function ve(rows) {
     them(m, "p", "ch", sp["Cấu hình"]);
     them(m, "p", "ch", [sp["Tình trạng"], sp["Bảo hành"] && "Bảo hành: " + sp["Bảo hành"]].filter(Boolean).join(" · "));
     them(them(m, "p"), "span", "gia", sp["Giá"] || "Giá: Liên hệ");
+    themKho(m, sp);
     them(m, "a", "nut", "Gọi mua").href = "tel:0909233201";
     var ma = "#may=" + encodeURIComponent(sp["Tên"]);
     DS_SP[ma] = sp;
