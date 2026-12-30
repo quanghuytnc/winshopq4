@@ -137,6 +137,11 @@ body { font-size:15px; line-height:1.5; }
 <style>
 body, body *:not(i) { font-family:"Be Vietnam Pro",Arial,sans-serif !important; }
 </style>
+<style>
+.ct-tren { align-items:start; }
+.ct-hop { min-width:0; }
+.ct-hop > p:first-child { margin-top:0; }
+</style>
 </head>
 <body>
 <!-- HIỆU ỨNG NĂM MỚI: bắt đầu (xóa đến "kết thúc" để tắt) -->
@@ -288,8 +293,8 @@ function chiTiet() {
   them(them(phai, "p"), "span", "gia lon", sp["Giá"] || "Giá: Liên hệ");
   them(phai, "a", "nut mua", "Gọi mua ngay").href = "tel:0909233201";
   them(phai, "a", "nut zalo mua", "Tư vấn qua Zalo").href = "https://zalo.me/0909233201";
-  them(ct, "h2", "tieude", "Thông số kỹ thuật");
-  var bang = them(them(ct, "table"), "tbody");
+  them(phai, "h2", "tieude", "Thông số kỹ thuật");
+  var bang = them(them(phai, "table"), "tbody");
   ds.map(nhan).concat([["Card đồ họa", sp["Card đồ họa"]], ["Phụ kiện kèm theo", (sp["Phụ kiện kèm theo"] || "").split(/[\/;]/).map(function (t) { return t.trim(); }).filter(Boolean).join(", ") || "Liên hệ"], ["Tình trạng", sp["Tình trạng"]], ["Bảo hành", sp["Bảo hành"]], ["Chính sách bảo hành", sp["Chính sách bảo hành"] || "Liên hệ"]]).forEach(function (h) {
     if (!h[1]) return;
     var tr = them(bang, "tr"); them(tr, "th", "", h[0]); them(tr, "td", "", h[1].replace(/^(cpu|ram|màu)\s+/i, ""));
