@@ -263,7 +263,8 @@ function themKho(cha, sp) {
   if (!/^\d+$/.test(v)) return;
   var n = Number(v), p = document.createElement("p");
   p.textContent = n > 0 ? "Còn hàng" : "Hết hàng";
-  p.style.cssText = "margin:4px 0;font-weight:700;color:" + (n > 0 ? "#15803d" : "#b91c1c");
+  p.style.cssText = "display:inline-block;align-self:flex-start;width:fit-content;margin:4px 0;padding:5px 14px;border-radius:999px;font-weight:700;color:#fff;background:" + (n > 0 ? "#15803d" : "#dc2626");
+  p.textContent = (n > 0 ? "✔ " : "✖ ") + p.textContent;
   cha.appendChild(p);
 }
 var ds = document.querySelector(".ds"), oTim = document.getElementById("tim"), trong = document.getElementById("trong"), loaiChon = "";
