@@ -307,7 +307,7 @@ function chiTiet() {
   them(phai, "a", "nut zalo mua", "Tư vấn qua Zalo").href = "https://zalo.me/0909233201";
   them(phai, "h2", "tieude", "Thông số kỹ thuật");
   var bang = them(them(phai, "table"), "tbody");
-  ds.map(nhan).concat([["Card đồ họa", sp["Card đồ họa"]], ["Phụ kiện kèm theo", (sp["Phụ kiện kèm theo"] || "").split(/[\/;,]/).map(function (t) { return t.trim(); }).filter(Boolean).join(", ") || "Liên hệ"], ["Tình trạng", sp["Tình trạng"]], ["Bảo hành", sp["Bảo hành"]], ["Chính sách bảo hành", sp["Chính sách bảo hành"] || "Liên hệ"]]).forEach(function (h) {
+  ds.map(nhan).concat([["Card đồ họa", sp["Card đồ họa"]], ["Phụ kiện kèm theo", (sp["Phụ kiện kèm theo"] || "").split(/[\/;,]/).map(function (t) { return t.trim(); }).filter(Boolean).join(", ") || "Liên hệ"], ["Tình trạng", sp["Tình trạng"]], ["Thời gian bảo hành", sp["Bảo hành"] || "Liên hệ"]]).forEach(function (h) {
     if (!h[1]) return;
     var tr = them(bang, "tr"); them(tr, "th", "", h[0]); them(tr, "td", "", h[1].replace(/^(cpu|ram|màu)\s+/i, ""));
   });
