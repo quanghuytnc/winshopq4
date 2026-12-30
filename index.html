@@ -258,7 +258,8 @@ var LINK_SHEET = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSTrvUwd-SfpOG
 function chuan(t) { return (t || "").normalize().toLowerCase().replace(/\s+/g, ""); }
 // Cột "Số lượng": số > 0 là còn hàng, 0 là hết hàng, để trống thì không hiện
 function themKho(cha, sp) {
-  var v = (sp["Số lượng"] || "").trim();
+  var cot = Object.keys(sp).filter(function (k) { return k.normalize().trim().toLowerCase() === "số lượng"; })[0];
+  var v = (sp[cot] || "").trim();
   if (!/^\d+$/.test(v)) return;
   var n = Number(v), p = document.createElement("p");
   p.textContent = n > 0 ? "Còn hàng" : "Hết hàng";
