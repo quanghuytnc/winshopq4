@@ -314,7 +314,6 @@ function chiTiet() {
     }
   }
   them(them(phai, "p"), "span", "gia lon", sp["Giá"] || "Giá: Liên hệ");
-  themKho(phai, sp);
   them(phai, "a", "nut mua", "Gọi mua ngay").href = "tel:0909233201";
   them(phai, "a", "nut zalo mua", "Tư vấn qua Zalo").href = "https://zalo.me/0909233201";
   them(phai, "h2", "tieude", "Thông số kỹ thuật");
@@ -323,6 +322,7 @@ function chiTiet() {
     if (!h[1]) return;
     var tr = them(bang, "tr"); them(tr, "th", "", h[0]); them(tr, "td", "", h[1].replace(/^(cpu|ram|màu)\s+/i, ""));
   });
+  themKho(phai, sp);
   if (sp["Mô tả"]) { them(ct, "h2", "tieude", "Mô tả sản phẩm"); them(ct, "p", "mota", sp["Mô tả"]); }
   scrollTo(0, 0);
 }
@@ -351,8 +351,6 @@ function ve(rows) {
     them(m, "p", "ch", sp["Cấu hình"]);
     them(m, "p", "ch", [sp["Tình trạng"], sp["Bảo hành"] && "Bảo hành: " + sp["Bảo hành"]].filter(Boolean).join(" · "));
     them(them(m, "p"), "span", "gia", sp["Giá"] || "Giá: Liên hệ");
-    themKho(m, sp);
-    them(m, "a", "nut", "Gọi mua").href = "tel:0909233201";
     var ma = "#may=" + encodeURIComponent(sp["Tên"]);
     DS_SP[ma] = sp;
     [anh, m.querySelector("h3")].forEach(function (o) { o.style.cursor = "pointer"; o.onclick = function () { location.hash = ma; }; });
