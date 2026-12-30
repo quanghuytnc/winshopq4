@@ -234,7 +234,7 @@ body, body *:not(i) { font-family:"Be Vietnam Pro",Arial,sans-serif !important; 
 </div></header>
 
 <div class="khung tren">
-  <nav class="dm" aria-label="Danh mục"><a href="#sp"><span aria-hidden="true">💻</span>Laptop</a><a href="#sp"><span aria-hidden="true">🖥️</span>PC - Mini PC</a><a href="#sp"><span aria-hidden="true">📺</span>Màn hình</a><a href="#sp"><span aria-hidden="true">💾</span>Linh kiện</a><a href="#sp"><span aria-hidden="true">⌨️</span>Phụ kiện</a></nav>
+  <nav class="dm" aria-label="Danh mục"><a href="#sp"><span aria-hidden="true">🖥️</span>PC</a><a href="#sp"><span aria-hidden="true">📦</span>Mini PC</a><a href="#sp"><span aria-hidden="true">💻</span>Laptop</a><a href="#sp"><span aria-hidden="true">📺</span>Màn hình</a><a href="#sp"><span aria-hidden="true">⌨️</span>Phụ kiện</a></nav>
   <section class="banner chay" aria-label="Sản phẩm của WIN Shop">
     <p>Mua bán, thu mua, thanh lý PC, laptop, điện thoại và linh phụ kiện máy tính</p>
   </section>
@@ -254,7 +254,8 @@ body, body *:not(i) { font-family:"Be Vietnam Pro",Arial,sans-serif !important; 
 
 <script>
 // Muốn dùng Google Sheet: dán link CSV vào giữa 2 dấu nháy
-var LINK_SHEET = "";
+var LINK_SHEET = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSTrvUwd-SfpOGkygPNBN1pcWZDypCBNbvFH0SUsIem_AGSAOZ0VsIho9Qxpp0FgsMa7iBbemhSuD5H/pub?gid=1329904516&single=true&output=csv";
+function chuan(t) { return (t || "").normalize().toLowerCase().replace(/\s+/g, ""); }
 var ds = document.querySelector(".ds"), oTim = document.getElementById("tim"), trong = document.getElementById("trong"), loaiChon = "";
 function docCSV(t) {
   var rows = [], row = [], o = "", q = false;
@@ -306,7 +307,7 @@ function chiTiet() {
   them(phai, "a", "nut zalo mua", "Tư vấn qua Zalo").href = "https://zalo.me/0909233201";
   them(phai, "h2", "tieude", "Thông số kỹ thuật");
   var bang = them(them(phai, "table"), "tbody");
-  ds.map(nhan).concat([["Card đồ họa", sp["Card đồ họa"]], ["Phụ kiện kèm theo", (sp["Phụ kiện kèm theo"] || "").split(/[\/;]/).map(function (t) { return t.trim(); }).filter(Boolean).join(", ") || "Liên hệ"], ["Tình trạng", sp["Tình trạng"]], ["Bảo hành", sp["Bảo hành"]], ["Chính sách bảo hành", sp["Chính sách bảo hành"] || "Liên hệ"]]).forEach(function (h) {
+  ds.map(nhan).concat([["Card đồ họa", sp["Card đồ họa"]], ["Phụ kiện kèm theo", (sp["Phụ kiện kèm theo"] || "").split(/[\/;,]/).map(function (t) { return t.trim(); }).filter(Boolean).join(", ") || "Liên hệ"], ["Tình trạng", sp["Tình trạng"]], ["Bảo hành", sp["Bảo hành"]], ["Chính sách bảo hành", sp["Chính sách bảo hành"] || "Liên hệ"]]).forEach(function (h) {
     if (!h[1]) return;
     var tr = them(bang, "tr"); them(tr, "th", "", h[0]); them(tr, "td", "", h[1].replace(/^(cpu|ram|màu)\s+/i, ""));
   });
@@ -350,7 +351,7 @@ function ve(rows) {
 function loc() {
   var tu = oTim.value.toLowerCase(), so = 0;
   document.querySelectorAll(".may").forEach(function (m) {
-    m.hidden = !(m.textContent.toLowerCase().includes(tu) && (!loaiChon || m.dataset.loai === loaiChon));
+    m.hidden = !(m.textContent.toLowerCase().includes(tu) && (!loaiChon || chuan(m.dataset.loai) === chuan(loaiChon)));
     if (!m.hidden) so++;
   });
   trong.textContent = "Sản phẩm đang được cập nhật. Gọi hoặc Zalo 0909 233 201 để hỏi hàng.";
@@ -366,7 +367,7 @@ document.querySelectorAll(".dm a").forEach(function (a) {
     loc();
   });
 });
-fetch(LINK_SHEET || "sanpham.csv", { cache: "no-store" })
+fetch(LINK_SHEET, { cache: "no-store" })
   .then(function (r) { if (!r.ok) throw 0; return r.text(); })
   .then(function (t) { ve(docCSV(t)); })
   .catch(function () { loc(); });
