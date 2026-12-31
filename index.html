@@ -267,6 +267,12 @@ function themKho(cha, sp) {
   p.textContent = (n > 0 ? "✔ " : "✖ ") + p.textContent;
   cha.appendChild(p);
 }
+// Giá là số (1500000, 1.500.000đ, 1,500,000) thì hiện dạng 1,500,000đ; chữ khác giữ nguyên
+function dinhGia(v) {
+  var t = (v || "").trim();
+  if (!/^(\d+|\d{1,3}([.,]\d{3})+)\s*(đ|d|vnđ|vnd)?$/i.test(t)) return t;
+  return t.replace(/\D/g, "").replace(/\B(?=(\d{3})+(?!\d))/g, ",") + "đ";
+}
 var ds = document.querySelector(".ds"), oTim = document.getElementById("tim"), trong = document.getElementById("trong"), loaiChon = "";
 function docCSV(t) {
   var rows = [], row = [], o = "", q = false;
@@ -313,7 +319,7 @@ function chiTiet() {
       });
     }
   }
-  them(them(phai, "p"), "span", "gia lon", sp["Giá"] || "Giá: Liên hệ");
+  them(them(phai, "p"), "span", "gia lon", dinhGia(sp["Giá"]) || "Giá: Liên hệ");
   them(phai, "a", "nut mua", "Gọi mua ngay").href = "tel:0909233201";
   them(phai, "a", "nut zalo mua", "Tư vấn qua Zalo").href = "https://zalo.me/0909233201";
   them(phai, "h2", "tieude", "Thông số kỹ thuật");
@@ -350,7 +356,7 @@ function ve(rows) {
     them(m, "h3", "", sp["Tên"]);
     them(m, "p", "ch", sp["Cấu hình"]);
     them(m, "p", "ch", [sp["Tình trạng"], sp["Bảo hành"] && "Bảo hành: " + sp["Bảo hành"]].filter(Boolean).join(" · "));
-    them(them(m, "p"), "span", "gia", sp["Giá"] || "Giá: Liên hệ");
+    them(them(m, "p"), "span", "gia", dinhGia(sp["Giá"]) || "Giá: Liên hệ");
     var ma = "#may=" + encodeURIComponent(sp["Tên"]);
     DS_SP[ma] = sp;
     [anh, m.querySelector("h3")].forEach(function (o) { o.style.cursor = "pointer"; o.onclick = function () { location.hash = ma; }; });
